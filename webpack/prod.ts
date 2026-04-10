@@ -1,16 +1,19 @@
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+import path from 'path';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import { Configuration } from 'webpack';
 
-module.exports = {
+const config: Configuration = {
+  mode: 'production',
   entry: './src/index.tsx',
   output: {
-    path: path.resolve(__dirname, 'dist'),
+    path: path.resolve(__dirname, '..', 'dist'),
     filename: 'bundle.[contenthash].js',
     clean: true,
   },
+  devtool: 'source-map',
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
-    modules: [path.resolve(__dirname, 'src'), 'node_modules'],
+    modules: [path.resolve(__dirname, '..', 'src'), 'node_modules'],
   },
   module: {
     rules: [
@@ -30,10 +33,6 @@ module.exports = {
       template: './public/index.html',
     }),
   ],
-  devServer: {
-    static: './dist',
-    port: 3000,
-    hot: true,
-    open: true,
-  },
 };
+
+export default config;

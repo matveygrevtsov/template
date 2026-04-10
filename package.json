@@ -4,8 +4,8 @@
   "description": "React + TypeScript + Webpack + Jest + RTL + Redux Toolkit + RTK Query template",
   "main": "src/index.tsx",
   "scripts": {
-    "start": "webpack serve --mode development",
-    "build": "webpack --mode production",
+    "start": "TS_NODE_PROJECT=webpack/tsconfig.json webpack serve --config webpack/dev.ts",
+    "build": "TS_NODE_PROJECT=webpack/tsconfig.json webpack --config webpack/prod.ts",
     "test": "jest",
     "test:coverage": "jest --coverage"
   },
@@ -27,6 +27,7 @@
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
     "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "babel-jest": "^30.3.0",
@@ -37,6 +38,7 @@
     "style-loader": "^4.0.0",
     "ts-jest": "^29.4.9",
     "ts-loader": "^9.5.7",
+    "ts-node": "^10.9.2",
     "typescript": "^6.0.2",
     "webpack": "^5.106.1",
     "webpack-cli": "^7.0.2",
