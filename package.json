@@ -14,6 +14,9 @@
   "license": "MIT",
   "dependencies": {
     "@reduxjs/toolkit": "^2.11.2",
+    "@rjsf/core": "^6.4.2",
+    "@rjsf/utils": "^6.4.2",
+    "@rjsf/validator-ajv8": "^6.4.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-redux": "^9.2.0"
