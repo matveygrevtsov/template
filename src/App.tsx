@@ -1,9 +1,8 @@
-import React from 'react';
 import { useAppDispatch, useAppSelector } from './store/hooks';
 import { increment, decrement } from './store/counterSlice';
 import { useGetPokemonByNameQuery } from './api/pokemonApi';
 
-const App: React.FC = () => {
+const App = () => {
   const dispatch = useAppDispatch();
   const count = useAppSelector((state) => state.counter.value);
   const { data: pokemon, isLoading, isError } = useGetPokemonByNameQuery('pikachu');
