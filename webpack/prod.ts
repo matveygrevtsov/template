@@ -14,6 +14,10 @@ const config: Configuration = {
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
     modules: [path.resolve(__dirname, '..', 'src'), 'node_modules'],
+    alias: {
+      hooks: path.resolve(__dirname, '..', 'src/store/hooks'),
+      api: path.resolve(__dirname, '..', 'src/api'),
+    },
   },
   module: {
     rules: [

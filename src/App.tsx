@@ -1,6 +1,6 @@
-import { useAppDispatch, useAppSelector } from './store/hooks';
-import { increment, decrement } from './store/counterSlice';
-import { useGetPokemonByNameQuery } from './api/pokemonApi';
+import { useAppDispatch, useAppSelector } from 'hooks';
+import { increment, decrement } from 'store/counterSlice';
+import { useGetPokemonByNameQuery } from 'api/pokemonApi';
 
 const App = () => {
   const dispatch = useAppDispatch();
