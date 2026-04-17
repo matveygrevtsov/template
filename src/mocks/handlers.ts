@@ -22,7 +22,7 @@ export const handlers = [
   }),
 
   http.post('https://jsonplaceholder.typicode.com/posts', async ({ request }) => {
-    const body = await request.json() as { title: string; body: string; userId: number };
+    const body = (await request.json()) as { title: string; body: string; userId: number };
     const newPost: Post = {
       id: 101,
       title: body.title,

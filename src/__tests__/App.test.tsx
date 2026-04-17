@@ -8,7 +8,7 @@ function renderWithStore() {
   return render(
     <Provider store={store}>
       <App />
-    </Provider>
+    </Provider>,
   );
 }
 

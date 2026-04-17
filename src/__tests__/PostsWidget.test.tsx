@@ -12,14 +12,13 @@ function renderWithStore() {
     reducer: {
       [postsApi.reducerPath]: postsApi.reducer,
     },
-    middleware: (getDefaultMiddleware) =>
-      getDefaultMiddleware().concat(postsApi.middleware),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(postsApi.middleware),
   });
 
   return render(
     <Provider store={testStore}>
       <PostsWidget />
-    </Provider>
+    </Provider>,
   );
 }
 
@@ -42,7 +41,7 @@ describe('PostsWidget', () => {
     server.use(
       http.get('https://jsonplaceholder.typicode.com/posts', () => {
         return HttpResponse.json({ message: 'Server error' }, { status: 500 });
-      })
+      }),
     );
 
     renderWithStore();
@@ -61,7 +60,7 @@ describe('PostsWidget', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('created-post-result')).toHaveTextContent(
-        'Created: #101 — My New Post'
+        'Created: #101 — My New Post',
       );
     });
   });
